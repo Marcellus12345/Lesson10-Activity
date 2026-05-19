@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="timer-app">
+    <h1>Pomodoro Timer</h1>
+
+    <section class="timer-card">
+      <div class="session-info">
+        <span class="session-label">Session</span>
+        <span class="session-type">Work</span>
+      </div>
+
+      <div class="progress-ring" aria-label="Pomodoro progress">
+        <div class="progress-ring__circle"></div>
+        <div class="timer-display">25:00</div>
+      </div>
+
+      <div class="controls">
+        <button id="start-button" type="button">Start</button>
+        <button id="pause-button" type="button" disabled>Pause</button>
+        <button id="resume-button" type="button" disabled>Resume</button>
+        <button id="reset-button" type="button">Reset</button>
+      </div>
+
+      <div class="session-counter">
+        <span>Completed sessions:</span>
+        <strong id="session-count">0</strong>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

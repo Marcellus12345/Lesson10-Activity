@@ -1,0 +1,133 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at top, #f4f7ff 0%, #dfe7ff 100%);
+  color: #1a1a2e;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.timer-app {
+  width: min(420px, 100%);
+  text-align: center;
+}
+
+.timer-app h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+  letter-spacing: 0.06em;
+}
+
+.timer-card {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 22px 55px rgba(34, 66, 138, 0.12);
+  padding: 2rem 1.5rem 1.5rem;
+}
+
+.session-info {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: #4760a4;
+  margin-bottom: 1.5rem;
+}
+
+.session-type {
+  font-weight: 700;
+}
+
+.progress-ring {
+  --progress: 0;
+  --ring-color: #4a6cf7;
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -90deg,
+    var(--ring-color) calc(var(--progress) * 1%),
+    rgba(74, 108, 247, 0.18) 0
+  );
+  padding: 14px;
+}
+
+.progress-ring__circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #ffffff 0%, #eef2ff 62%, #f8fbff 100%);
+  box-shadow: inset 0 12px 24px rgba(20, 33, 59, 0.08);
+}
+
+.timer-display {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #15213b;
+}
+
+.timer-card.work .session-type,
+.timer-card.work .progress-ring {
+  --ring-color: #4a6cf7;
+}
+
+.timer-card.break .session-type,
+.timer-card.break .progress-ring {
+  --ring-color: #f25a5a;
+}
+
+.controls {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1.25rem;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  background: #4a6cf7;
+  color: #ffffff;
+  font-size: 0.97rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  background: #d8deff;
+  color: #8a93b8;
+  cursor: not-allowed;
+}
+
+.session-counter {
+  font-size: 0.98rem;
+  color: #333859;
+}
+
+.session-counter strong {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.4rem;
+  color: #1a1a2e;
+}
